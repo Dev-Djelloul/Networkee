@@ -15,6 +15,9 @@ COPY nginx.conf /etc/nginx/nginx.conf
 # Config PHP : limites d'upload
 COPY uploads.ini "$PHP_INI_DIR/conf.d/uploads.ini"
 
+# Pool PHP-FPM : workers à la demande pour limiter la RAM consommée à l'inactivité
+COPY www.conf /usr/local/etc/php-fpm.d/www.conf
+
 # Dossiers temp/log Nginx accessibles en écriture par le worker (www-data)
 RUN mkdir -p /var/cache/nginx/client_temp \
              /var/cache/nginx/fastcgi_temp \
